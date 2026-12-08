@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;800&family=Noto+Kufi+Arabic:wght@500;800&family=Noto+Sans+Arabic:wght@400;500&family=Space+Mono:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--bg1:#fbfbfc;--bg2:#e3e4e8;--ink:#0d0d0f;--mute:#656a72;--faint:#cdd0d5;--g1:rgba(255,255,255,.82);--g2:rgba(255,255,255,.3);--glow:rgba(255,255,255,.95);--sh:rgba(30,35,50,.24);--blk1:#2d2d30;--blk2:#050506;--onblk:#fff;--solid:rgba(246,247,249,.8);--rose:#ff4d6d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{color-scheme:dark;--bg1:#14161a;--bg2:#050506;--ink:#f3f4f6;--mute:#9a9ea6;--faint:#3a3d44;--g1:rgba(255,255,255,.15);--g2:rgba(255,255,255,.04);--glow:rgba(255,255,255,.22);--sh:rgba(0,0,0,.65);--blk1:#fff;--blk2:#d4d7dc;--onblk:#0b0b0c;--solid:rgba(10,10,12,.8)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*{box-sizing:border-box}
+body{margin:0;padding-bottom:120px;color:var(--ink);background:linear-gradient(140deg,var(--bg1),var(--bg2)) fixed;font:400 .95rem/1.8 "Noto Sans Arabic","Inter",sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--solid);backdrop-filter:blur(16px)}
+h1,h2,h3,.btn,.brand,#theme,.langs button{font-family:"Noto Kufi Arabic","Inter",sans-serif}
+.glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(45vmax 35vmax at 85% 8%,var(--glow),transparent 70%),radial-gradient(40vmax 30vmax at 5% 90%,var(--glow),transparent 70%)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--solid);backdrop-filter:blur(16px)}
+header .wrap{display:flex;align-items:center;min-height:62px}
+.brand{min-width:0;white-space:nowrap;font-weight:800;margin-inline-end:auto;color:var(--ink);text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:10px}
+.glass{position:relative;background:linear-gradient(160deg,var(--g1),var(--g2));border:1px solid var(--glow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 1px var(--glow),inset 0 -3px 10px var(--g1),0 18px 36px -16px var(--sh)}
+.glass::after{content:"";position:absolute;top:6%;inset-inline-start:8%;width:26%;height:14%;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);opacity:.8;pointer-events:none}
+.btn{display:inline-block;padding:10px 24px;border-radius:999px;font-weight:500;font-size:.85rem;text-decoration:none;color:var(--ink);cursor:pointer;border-width:1px}
+.btn.blk{color:var(--onblk);border:0;background:linear-gradient(var(--blk1),var(--blk2));box-shadow:0 14px 22px -8px var(--sh),inset 0 1px 0 rgba(255,255,255,.28)}
+.btn.blk::after{display:none}
+#theme{font-size:.72rem;padding:6px 12px;white-space:nowrap;border-radius:999px;color:var(--ink);cursor:pointer}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:36px;align-items:center;padding:70px 0 50px}
+h1{font-size:clamp(2.2rem,7vw,4.2rem);line-height:1.15;margin:0 0 14px;font-weight:800}
+.hero p{max-width:30em;color:var(--mute);margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.diploma{border-radius:30px;padding:30px}
+.diploma small{color:var(--mute);font:500 .85rem "Noto Kufi Arabic","Inter",sans-serif}
+.diploma h2{font-size:1.2rem;margin:6px 0 10px}
+.diploma p{margin:0;font-size:.88rem;color:var(--mute)}
+section{padding:46px 0}
+h2{font-size:1.4rem;margin:0 0 18px}
+.aboutgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;align-items:stretch}
+.about{color:var(--mute);margin:0 0 20px}
+.age{border-radius:30px;padding:24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.ringbox{position:relative;width:150px;height:150px}
+.ringbox svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringbox circle{fill:none;stroke-width:7;stroke-linecap:round}
+.ringbox .tr{stroke:var(--faint)}
+.ringbox .pr{stroke:var(--ink);transition:stroke-dashoffset 1.2s cubic-bezier(.3,.7,.2,1)}
+.ringbox div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.1}
+.ringbox b{font:700 2.3rem "Space Mono",monospace}
+.ringbox span{font-size:.8rem;color:var(--mute)}
+.age small{color:var(--mute);font-size:.85rem}
+.wx{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;font-size:.88rem;color:var(--ink);text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.chips li{border-radius:999px;padding:4px 14px;font-size:.82rem;background:linear-gradient(160deg,var(--g1),var(--g2));box-shadow:inset 0 1px 1px var(--glow),0 8px 16px -10px var(--sh)}
+.dial{position:relative;height:400px;max-width:720px;margin:0 auto;overflow:hidden;direction:ltr}
+.ring{position:absolute;border:1px solid var(--faint);border-radius:50%}
+.dial .dot,.dial .num{position:absolute;left:0;top:0;transition:transform .6s cubic-bezier(.3,.7,.2,1),opacity .4s}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--faint)}
+.dot.sel{width:12px;height:12px;background:var(--ink)}
+.num{font:700 1.7rem "Space Mono",monospace;color:var(--faint);background:none;border:0;padding:6px;cursor:pointer}
+.num:hover{color:var(--mute)}
+.panel{position:absolute;top:50%;transform:translateY(-50%);display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.big{font:700 clamp(3rem,11vw,4.6rem)/1 "Space Mono",monospace}
+.pt{flex:1;min-width:190px}
+.pt h3{margin:0 0 4px;font-size:1rem}
+.pt p{margin:0 0 12px;color:var(--mute);font-size:.85rem;line-height:1.8}
+.pt .chips li{font-size:.78rem;padding:1px 12px;direction:ltr}
+.newsgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.news{border-radius:24px;padding:24px}
+.news h3{margin:0 0 6px;font-size:1rem}
+.news p{margin:0;color:var(--mute);font-size:.85rem}
+.contact{border-radius:30px;padding:38px 24px;text-align:center}
+.edul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
+.edul li{display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:baseline;padding:10px 16px;border-radius:18px}
+.edul b{grid-row:span 2;font:700 .95rem "Space Mono",monospace;color:var(--mute)}
+.edul h3{margin:0;font-size:.9rem;line-height:1.6}
+.edul p{margin:0;color:var(--mute);font-size:.78rem;line-height:1.6}
+.city{border-radius:30px;padding:26px}
+.city h2{margin-bottom:12px}
+.city p{margin:0 0 10px;color:var(--mute);font-size:.88rem;max-width:46em}
+.city p:last-child{margin:0}
+#exp{padding:0;height:calc(480px + 170vh)}
+.stick{position:sticky;top:calc(env(safe-area-inset-top,0px) + 72px);padding-top:10px}
+.contact p{color:var(--mute);margin:0 0 22px}
+.contact .btns{justify-content:center}
+footer{text-align:center;color:var(--mute);font-size:.85rem;padding:24px 0}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:20;display:flex;gap:2px;padding:8px 10px;border-radius:999px;direction:ltr}
+.dock::after{display:none}
+.dock button{position:relative;width:50px;height:50px;border-radius:50%;border:0;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .4s cubic-bezier(.3,.7,.2,1),box-shadow .4s}
+.dock svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dock button.on{transform:translateY(-9px) scale(1.14);background:linear-gradient(160deg,var(--g1),var(--g2));box-shadow:inset 0 1px 1px var(--glow),inset 0 -3px 8px var(--g1),0 12px 22px -10px var(--sh)}
+.dock button.on::after{content:"";position:absolute;bottom:-10px;left:24%;width:52%;height:8px;border-radius:50%;background:var(--rose);filter:blur(7px);opacity:.6}
+.langs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 92px);z-index:21;display:none;gap:4px;padding:6px;border-radius:999px;direction:ltr}
+.langs.open{display:flex}
+.langs button{border:0;background:none;color:var(--mute);font-size:.8rem;padding:7px 16px;border-radius:999px;cursor:pointer}
+.langs button.on{color:var(--onblk);background:linear-gradient(var(--blk1),var(--blk2));box-shadow:0 8px 14px -6px var(--sh),inset 0 1px 0 rgba(255,255,255,.28)}
+header .wrap{gap:10px}
+#mbtn{width:38px;height:34px;border-radius:999px;border:0;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+#mbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#mbtn.off{color:var(--mute)}
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:linear-gradient(140deg,var(--bg1),var(--bg2));transition:opacity .6s}
+#loader.done{opacity:0;pointer-events:none}
+.spin{position:relative;width:56px;height:56px}
+.spin i{position:absolute;left:calc(50% - 2.5px);top:0;width:5px;height:15px;border-radius:3px;background:var(--ink);transform-origin:50% 28px;transform:rotate(calc(var(--i)*30deg));opacity:.1;animation:fade 1.1s linear infinite;animation-delay:calc(var(--i)*.0917s - 1.1s)}
+@keyframes fade{from{opacity:1}to{opacity:.1}}
+.player{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;align-items:center;max-width:500px;margin:38px auto 6px;padding:16px 20px 12px;border-radius:24px}
+.cover{width:84px;height:84px;margin-top:-26px;align-self:start;border-radius:20px;background:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.28) 0 2px,transparent 2px 9px),linear-gradient(135deg,#43464e,#0b0b0d);box-shadow:0 16px 28px -10px var(--sh)}
+.cover.on{animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.pinfo{flex:1;min-width:0}
+.pinfo small{display:block;color:var(--mute);font-size:.7rem;line-height:1.4}
+.pinfo h3{margin:0;font-size:.95rem;line-height:1.4}
+.bar{height:3px;border-radius:2px;background:var(--faint);overflow:hidden;margin:8px 0 4px;direction:ltr}
+.bar i{display:block;height:100%;width:0;background:var(--ink)}
+.times{display:flex;justify-content:space-between;font:.7rem "Inter",sans-serif;color:var(--mute);direction:ltr}
+.ctl{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:26px;direction:ltr}
+.ctl button{border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:4px}
+.ctl svg{width:18px;height:18px;fill:currentColor}
+.ctl .pp{width:44px;height:44px;border-radius:50%;background:linear-gradient(var(--blk1),var(--blk2));color:var(--onblk)}
+.wxcard{max-width:480px;margin:30px auto 0;border-radius:36px;padding:22px;color:#fff;background:linear-gradient(160deg,#8b8d93,#5a5c62);box-shadow:0 30px 60px -28px var(--sh),inset 0 1px 1px rgba(255,255,255,.35)}
+.wxtog{display:flex;gap:4px;padding:4px;border-radius:16px;background:rgba(255,255,255,.14);width:fit-content}
+.wxtog button{border:0;background:none;color:rgba(255,255,255,.72);font:500 .9rem "Noto Kufi Arabic","Inter",sans-serif;padding:6px 22px;border-radius:12px;cursor:pointer}
+.wxtog button.on{background:#fff;color:#111}
+.wxhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:22px 0 20px}
+.wxhead b{font:500 clamp(1.5rem,6.5vw,2.2rem)/1.2 "Noto Kufi Arabic","Inter",sans-serif}
+.wxhead span{font:400 clamp(2rem,8vw,2.8rem)/1 "Inter",sans-serif;direction:ltr}
+.wxdays{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.wxdays button{border:0;background:none;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 0;font:inherit}
+.wxdays small{color:rgba(255,255,255,.7);font-size:.8rem;line-height:1.4}
+.wxdays em{font-style:normal;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font:500 1.05rem "Inter",sans-serif}
+.wxdays button.on em{background:#fff;color:#111;box-shadow:0 0 18px rgba(255,255,255,.65)}
+.wxdays u{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.6);visibility:hidden}
+.wxdays u.y{visibility:visible}
+.wxfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;font-size:.88rem;color:rgba(255,255,255,.88)}
+.wxfoot a{color:#fff;text-decoration:none;background:rgba(255,255,255,.16);padding:7px 16px;border-radius:14px;white-space:nowrap}
+.wxupd{margin:10px 0 0;font-size:.75rem;color:rgba(255,255,255,.6)}
+@media (max-width:760px){.hero,.aboutgrid{grid-template-columns:1fr}.hero{padding-top:40px}}
+@media (prefers-reduced-motion:reduce){.spin i,.cover.on{animation:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dial .dot,.dial .num,.dock button,.ringbox .pr{transition:none}}
+</style>
+</head>
+<body>
+<div id="loader" role="status" aria-label="Loading"><div class="spin"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i></div></div>
+<div class="glow" aria-hidden="true"></div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#" data-i="name"></a>
+    <button id="mbtn" class="glass off" type="button" aria-label="Music"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.5"/><circle cx="17" cy="16" r="2.5"/></svg></button>
+    <button id="theme" class="glass" type="button" data-i="theme"></button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero" id="hero">
+    <div>
+      <h1 data-i="name"></h1>
+      <p data-i="hero"></p>
+      <div class="btns"><a class="btn blk" href="#exp" data-i="b1"></a><a class="btn glass" href="#contact" data-i="b2"></a></div>
+    </div>
+    <div class="glass diploma">
+      <small data-i="edu"></small>
+      <h2 data-i="edut"></h2>
+      <p data-i="edup"></p>
+    </div>
+  </div>
+
+  <div class="glass player" id="player">
+    <div class="cover" id="cover" aria-hidden="true"></div>
+    <div class="pinfo">
+      <small id="pa"></small><h3 id="pt2"></h3><small id="ps"></small>
+      <div class="bar"><i id="pbar"></i></div>
+      <div class="times"><span id="t1">0:00</span><span id="t2">0:32</span></div>
+    </div>
+    <div class="ctl">
+      <button type="button" id="prst" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button type="button" id="ppp" class="pp" aria-label="Play"></button>
+      <button type="button" id="pnx" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2 data-i="abh"></h2>
+    <div class="aboutgrid">
+      <div>
+        <p class="about" data-i="abp"></p>
+        <h2 data-i="skh" style="font-size:1.1rem"></h2>
+        <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>MySQL</li><li>XAMPP</li><li data-i="s1"></li><li data-i="s2"></li></ul>
+      </div>
+      <div class="glass age">
+        <div class="ringbox">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pr" id="pr" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+          <div><b id="age">0</b><span data-i="yrs"></span></div>
+        </div>
+        <small id="bd"></small>
+      </div>
+    </div>
+  </section>
+
+  <section id="city">
+    <div class="glass city">
+      <h2 data-i="cyh"></h2>
+      <p data-i="cy1"></p>
+      <p data-i="cy2"></p>
+      <h2 data-i="edh" style="font-size:1.05rem;margin:20px 0 12px"></h2>
+      <ol class="edul">
+        <li class="glass"><b>01</b><h3 data-i="e1t"></h3><p data-i="e1d"></p></li>
+        <li class="glass"><b>02</b><h3 data-i="e2t"></h3><p data-i="e2d"></p></li>
+        <li class="glass"><b>03</b><h3 data-i="e3t"></h3><p data-i="e3d"></p></li>
+        <li class="glass"><b>04</b><h3 data-i="e4t"></h3><p data-i="e4d"></p></li>
+      </ol>
+    </div>
+
+    <div class="wxcard" id="wxcard">
+      <div class="wxtog" role="group" aria-label="Unit"><button type="button" data-u="C" class="on">°C</button><button type="button" data-u="F">°F</button></div>
+      <div class="wxhead"><b id="wxcity"></b><span id="wxt"></span></div>
+      <div class="wxdays" id="wxd"></div>
+      <div class="wxfoot"><span id="wxinfo"></span><a id="wxlive" href="https://www.google.com/search?q=Sulaymaniyah+weather" target="_blank" rel="noopener"></a></div>
+      <p class="wxupd" id="wxupd"></p>
+    </div>
+  </section>
+
+  <section id="exp">
+    <div class="stick">
+      <h2 data-i="xh"></h2>
+      <div class="dial" id="dialE">
+        <div class="ring"></div>
+        <div class="panel"><div class="big">01</div><div class="pt"><h3></h3><p></p><ul class="chips"></ul></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <h2 data-i="nwh"></h2>
+    <div class="newsgrid">
+      <article class="glass news"><h3 data-i="n1t"></h3><p data-i="n1d"></p></article>
+      <article class="glass news"><h3 data-i="n2t"></h3><p data-i="n2d"></p></article>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="glass contact">
+      <h2 data-i="cth"></h2>
+      <p data-i="ctp"></p>
+      <div class="btns"><a class="btn blk" href="mailto:you@example.com" data-i="mail"></a><a class="btn glass" href="https://github.com/">GitHub</a></div>
+    </div>
+  </section>
+</main>
+<footer data-i="name"></footer>
+
+<div class="glass langs" id="langs" role="group" aria-label="Language">
+  <button type="button" data-l="ckb">کوردی</button><button type="button" data-l="ar">العربية</button><button type="button" data-l="en">English</button>
+</div>
+<nav class="glass dock" id="dock">
+  <button type="button" data-go="hero" data-ai="0"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M10 20v-5h4v5"/></svg></button>
+  <button type="button" data-go="about" data-ai="1"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg></button>
+  <button type="button" data-go="exp" data-ai="2"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></button>
+  <button type="button" data-go="news" data-ai="3"><svg viewBox="0 0 24 24"><path d="M5 5h11a1 1 0 0 1 1 1v13H6a1 1 0 0 1-1-1z"/><path d="M17 9h2a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-2M8 9h6M8 13h6M8 16h4"/></svg></button>
+  <button type="button" id="langbtn" data-ai="4" aria-haspopup="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
+</nav>
+
+<script>
+(function(){
+  var L={
+  ckb:{dir:"rtl",lang:"ckb",name:"بڕیار ڕێبوار",theme:"تاریک / ڕووناک",hero:"گەشەپێدەری وێب و دەرچووی دبلۆمی تەکنەلۆجیای زانیاری. ماڵپەڕ دروست دەکەم کە خێرا و ڕێکوپێک و بە کوردیی تەواو کار دەکەن.",b1:"ئەزموونی کارەکانم",b2:"پەیوەندیم پێوە بکە",edu:"خوێندن",edut:"دبلۆم لە تەکنەلۆجیای زانیاری",edup:"دەرچووی تازە، ئێستا لەسەر گەشەپێدانی وێب و دروستکردنی پرۆژەی پۆرتفۆلیۆ کار دەکەم.",abh:"دەربارەی من",abp:"لە بەشی تەکنەلۆجیای زانیاری دەرچووم و زۆربەی کاتم بۆ فێربوونی وێب تەرخان دەکەم. هەر پرۆژەیەک وەک ڕاهێنان دەست پێدەکەم و وەک بەرهەمێکی تەواو تەواوی دەکەم.",yrs:"ساڵ",bd:"{n} ڕۆژ ماوە بۆ ڕۆژی لەدایکبوونم",edh:"شوێنی خوێندنم",e1t:"قوتابخانەی ئاوبارە",e1d:"خوێندنی سەرەتایی",e2t:"قوتابخانەی ئامێدی",e2d:"خوێندنی ناوەندی",e3t:"قوتابخانەی شاهۆ",e3d:"خوێندنی دواناوەندی",e4t:"پەیمانگای تەکنیکی چەمچەماڵ",e4d:"بەشی تەکنەلۆجیای زانیاری، شەهادەی دبلۆم",cyh:"من خەڵکی سلێمانیم",cy1:"من خەڵکی شاری سلێمانیم و لێرە دەژیم. سلێمانی دووەمین گەورەترین شاری هەرێمی کوردستانە و بە شاری ڕۆشنبیری و شیعر و ئەدەب ناسراوە. نالی و مەحوی و پیرەمێرد لە شاعیرە ناودارەکانی ئەم شارەن.",cy2:"شارەکە لە ١٤ی تشرینی دووەمی ١٧٨٤ لەلایەن ئیبراهیم پاشای بابانەوە دامەزرا و تا ساڵی ١٨٥٠ پایتەختی میرنشینی بابان بوو. لە ساڵانی ١٩٢٢ تا ١٩٢٤ پایتەختی شانشینی کوردستان بوو. شارەکە لە نێوان شاخەکانی ئەزمەڕ و گۆیژە و قەیواندایە.",xh:"ئەزموونی کار",x1t:"سەرپەرشتیاری مارکێت",x1d:"سەرپەرشتیکردنی کاری ڕۆژانەی مارکێت.",x2t:"کارکردن لەسەر داتابەیس",x2d:"دروستکردن و بەڕێوەبردنی داتابەیس، بەتایبەت بە MySQL.",x3t:"مامەڵەکردن لەگەڵ مەندووب",x3d:"مامەڵە و ڕێککەوتنی ڕۆژانە لەگەڵ مەندووبەکان.",x4t:"خاوەنی قاوەخانە",x4d:"خاوەن و بەڕێوەبەری قاوەخانەیەکم.",city:"سلێمانی",wx:"کەشوهەوای ئێستا",skh:"تواناکان",s1:"ڕووکاری glassmorphism",s2:"ماڵپەڕی کوردی (RTL)",prh:"پرۆژەکان",nwh:"هەواڵەکان",n1t:"دبلۆمم تەواو کرد",n1d:"لە بەشی تەکنەلۆجیای زانیاری دەرچووم.",n2t:"پۆرتفۆلیۆی نوێ",n2d:"ئەم ماڵپەڕە بە ڕووکاری شووشەیی و سێ زمان دروست کرا.",cth:"با پرۆژەیەکی نوێ دەست پێبکەین",ctp:"ئیمەیڵێکم بۆ بنێرە، بە زووترین کات وەڵام دەدەمەوە.",mail:"ئیمەیڵ بنێرە",nav:["سەرەتا","دەربارە","ئەزموون","هەواڵ","زمان"],
+   P:[["Amber & Oak","سیستەمی بەڕێوەبردنی کارمەندانی قاوەخانە. چوونەژوورەوە بە ڕۆڵ (خاوەن و فرۆشیار)، پاراستن بە bcrypt و CSRF، و ڕووکارێکی glassmorphism."],["بانگهێشتنامەی هاوسەرگیری","ماڵپەڕێکی ئەنیمەیشنی بە کوردی: کردنەوەی زەرف، وێنەی پۆڵارۆید و ژمێرەری ڕۆژی ئاهەنگ."],["RUX","دیزاینی ناوەڕۆکی سۆشیاڵ میدیا بۆ زمانی پڕۆگرامسازیی RUX."]]},
+  ar:{dir:"rtl",lang:"ar",name:"بريار ريبوار",theme:"داكن / فاتح",hero:"مطوّر ويب وخريج دبلوم تكنولوجيا المعلومات. أبني مواقع سريعة ومنظمة تدعم اللغة الكردية بالكامل.",b1:"شاهد خبرتي",b2:"تواصل معي",edu:"الدراسة",edut:"دبلوم في تكنولوجيا المعلومات",edup:"خريج حديثًا، أعمل الآن على تطوير الويب وبناء مشاريع للمعرض.",abh:"عنّي",abp:"تخرجت من قسم تكنولوجيا المعلومات وأخصص معظم وقتي لتعلم الويب. أبدأ كل مشروع كتدريب وأنهيه كعمل متكامل.",yrs:"سنة",bd:"باقي {n} يومًا على عيد ميلادي",edh:"أين درست",e1t:"مدرسة آوبارە",e1d:"الدراسة الابتدائية",e2t:"مدرسة آميدي",e2d:"الدراسة المتوسطة",e3t:"مدرسة شاهو",e3d:"الدراسة الإعدادية",e4t:"معهد جمجمال التقني",e4d:"قسم تكنولوجيا المعلومات، شهادة الدبلوم",cyh:"أنا من السليمانية",cy1:"أنا من مدينة السليمانية وأعيش فيها. هي ثاني أكبر مدن إقليم كردستان، وتُعرف بمدينة الثقافة والشعر والأدب. ومن شعرائها المعروفين نالي ومحوي وبيرة ميرد.",cy2:"أسسها الأمير إبراهيم باشا بابان في 14 تشرين الثاني 1784، وظلت عاصمة الإمارة البابانية حتى عام 1850، ثم كانت عاصمة مملكة كردستان بين 1922 و1924. تحيط بها جبال أزمر وكويزة وقيوان.",xh:"الخبرة العملية",x1t:"مشرف في ماركت",x1d:"الإشراف على العمل اليومي في الماركت.",x2t:"العمل على قواعد البيانات",x2d:"بناء قواعد البيانات وإدارتها، خاصةً MySQL.",x3t:"التعامل مع المندوبين",x3d:"تعاملات واتفاقات يومية مع المندوبين.",x4t:"صاحب مقهى",x4d:"أملك مقهى وأديره.",city:"السليمانية",wx:"الطقس الآن",skh:"المهارات",s1:"واجهات glassmorphism",s2:"مواقع كردية (RTL)",prh:"المشاريع",nwh:"الأخبار",n1t:"أنهيت الدبلوم",n1d:"تخرجت من قسم تكنولوجيا المعلومات.",n2t:"معرضي الجديد",n2d:"بُني هذا الموقع بواجهة زجاجية وثلاث لغات.",cth:"لنبدأ مشروعًا جديدًا",ctp:"أرسل لي بريدًا وسأرد في أقرب وقت.",mail:"أرسل بريدًا",nav:["الرئيسية","عنّي","الخبرة","الأخبار","اللغة"],
+   P:[["Amber & Oak","نظام لإدارة موظفي مقهى. تسجيل دخول حسب الدور (المالك والبائع)، حماية بـ bcrypt وCSRF، وواجهة glassmorphism."],["دعوة زفاف","موقع متحرك باللغة الكردية: فتح المظروف، صورة بولارويد، وعدّاد تنازلي لموعد الحفل."],["RUX","تصميم محتوى وسائل التواصل الاجتماعي للغة البرمجة RUX."]]},
+  en:{dir:"ltr",lang:"en",name:"Bryar Rebwar",theme:"Dark / Light",hero:"Web developer with a diploma in information technology. I build fast, tidy websites with full Kurdish support.",b1:"See my experience",b2:"Contact me",edu:"Education",edut:"Diploma in Information Technology",edup:"Recent graduate, now working on web development and portfolio projects.",abh:"About me",abp:"I graduated in information technology and spend most of my time learning the web. I start every project as practice and finish it as a complete piece of work.",yrs:"years",bd:"{n} days until my birthday",edh:"Where I studied",e1t:"Awbara School",e1d:"Primary school",e2t:"Amedi School",e2d:"Middle school",e3t:"Shaho School",e3d:"High school (preparatory)",e4t:"Chamchamal Technical Institute",e4d:"Information Technology department, diploma",cyh:"I’m from Sulaymaniyah",cy1:"I’m from Sulaymaniyah, and I live there. It is the second-largest city in the Kurdistan Region and is known for its culture, poetry and literature. Poets such as Nali, Mahwi and Piramerd are tied to the city.",cy2:"The city was founded on 14 November 1784 by Ibrahim Pasha Baban and was the capital of the Baban emirate until 1850. From 1922 to 1924 it was the capital of the Kingdom of Kurdistan. It sits among the Azmar, Goizha and Qaiwan mountains.",xh:"Work experience",x1t:"Market supervisor",x1d:"Overseeing the day-to-day work of a market.",x2t:"Database work",x2d:"Building and managing databases, mainly with MySQL.",x3t:"Working with sales representatives",x3d:"Daily dealings and agreements with sales representatives.",x4t:"Coffee shop owner",x4d:"I own and run a coffee shop.",city:"Sulaymaniyah",wx:"Weather now",skh:"Skills",s1:"Glassmorphism UI",s2:"Kurdish RTL sites",prh:"Projects",nwh:"News",n1t:"I finished my diploma",n1d:"I graduated from information technology.",n2t:"My new portfolio",n2d:"This site is built with a glass interface and three languages.",cth:"Let’s start a new project",ctp:"Send me an email and I’ll reply soon.",mail:"Send email",nav:["Home","About","Experience","News","Language"],
+   P:[["Amber & Oak","Staff management for a coffee shop. Role-based login (owner and sales person), bcrypt and CSRF protection, and a glassmorphism interface."],["Wedding invitation","An animated Kurdish website: opening envelope, polaroid photo and a countdown to the celebration."],["RUX","Social media content design for the RUX programming language."]]}
+  };
+  var G=[["PHP","MySQL","XAMPP"],["HTML","CSS","JavaScript"],["Social media","Design"]];
+  var root=document.documentElement,lang="ckb",sel=0,els=[],R=240,H=400,STEP=22;
+  try{var t=localStorage.getItem("theme");if(t)root.setAttribute("data-theme",t);var sl=localStorage.getItem("lang");if(sl&&L[sl])lang=sl}catch(e){}
+  document.getElementById("theme").addEventListener("click",function(){
+    var n=root.getAttribute("data-theme")==="dark"?"light":"dark";root.setAttribute("data-theme",n);
+    try{localStorage.setItem("theme",n)}catch(e){}
+  });
+
+  var now=new Date(),y=now.getFullYear(),bd=new Date(y,11,28),age,last,next;
+  if(now<bd){age=y-2002-1;last=new Date(y-1,11,28);next=bd}else{age=y-2002;last=bd;next=new Date(y+1,11,28)}
+  var prog=(now-last)/(next-last),daysLeft=Math.ceil((next-now)/864e5);
+  document.getElementById("age").textContent=age;
+  setTimeout(function(){document.getElementById("pr").style.strokeDashoffset=326.7*(1-prog)},150);
+
+  var dials=[];
+  function mkDial(root,count,items){
+    var ring=root.querySelector(".ring"),panel=root.querySelector(".panel"),big=root.querySelector(".big"),
+        pt=root.querySelector("h3"),pd=root.querySelector(".pt p"),pg=root.querySelector(".chips"),sel=0,els=[];
+    panel.setAttribute("aria-live","polite");
+    function layout(){
+      var W=root.clientWidth,dx=Math.min(W*.26,150),cx=dx-R,cy=H/2,D=L[lang],it=items(D)[sel];
+      ring.style.cssText="width:"+2*R+"px;height:"+2*R+"px;left:"+(cx-R)+"px;top:"+(cy-R)+"px";
+      panel.style.left=(dx+34)+"px";panel.style.right="8px";panel.style.direction=D.dir;panel.style.textAlign=D.dir==="rtl"?"right":"left";
+      els.forEach(function(e,k){
+        var o=k-sel,a=o*STEP,r=a*Math.PI/180,vis=Math.abs(o)<=2;
+        e[0].style.transform="translate("+(cx+R*Math.cos(r)-5)+"px,"+(cy+R*Math.sin(r)-5)+"px)";
+        e[0].className="dot"+(o===0?" sel":"");e[0].style.opacity=vis?1:0;
+        e[1].style.transform="translate("+(cx+(R+42)*Math.cos(r))+"px,"+(cy+(R+42)*Math.sin(r))+"px) rotate("+a+"deg) translate(-50%,-50%)";
+        e[1].style.opacity=(vis&&o!==0)?1:0;e[1].style.pointerEvents=(vis&&o!==0)?"auto":"none";
+      });
+      big.textContent="0"+(sel+1);pt.textContent=it[0];pd.textContent=it[1];
+      pg.innerHTML=(it[2]||[]).map(function(x){return "<li>"+x+"</li>"}).join("");
+    }
+    for(var k=0;k<count;k++)(function(k){
+      var dot=document.createElement("i");dot.className="dot";
+      var n=document.createElement("button");n.className="num";n.type="button";n.textContent="0"+(k+1);
+      n.addEventListener("click",function(){sel=k;layout()});
+      root.appendChild(dot);root.appendChild(n);els.push([dot,n]);
+    })(k);
+    var d={layout:layout,set:function(i){if(i!==sel){sel=i;layout()}}};dials.push(d);return d;
+  }
+  var dE=mkDial(document.getElementById("dialE"),4,function(D){return [1,2,3,4].map(function(i){return [D["x"+i+"t"],D["x"+i+"d"]]})});
+  var expEl=document.getElementById("exp"),stick=expEl.querySelector(".stick"),ticking=false;
+  function onScroll(){
+    var r=expEl.getBoundingClientRect(),top=parseFloat(getComputedStyle(stick).top)||0,range=r.height-stick.offsetHeight,
+        pr=range>0?(top-r.top)/range:0;
+    dE.set(Math.floor(Math.max(0,Math.min(.9999,pr))*4));
+  }
+  addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;onScroll()})}},{passive:true});
+  addEventListener("resize",onScroll);
+  function layout(){dials.forEach(function(d){d.layout()})}
+
+  function apply(l){
+    lang=l;var D=L[l];
+    root.lang=D.lang;root.dir=D.dir;document.title=D.name;
+    [].forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=D[el.getAttribute("data-i")]});
+    [].forEach.call(document.querySelectorAll("[data-ai]"),function(el){var s=D.nav[el.getAttribute("data-ai")];el.setAttribute("aria-label",s);el.title=s});
+    document.getElementById("bd").textContent=D.bd.replace("{n}",daysLeft);
+    [].forEach.call(document.querySelectorAll("#langs button"),function(b){b.classList.toggle("on",b.getAttribute("data-l")===l)});
+    layout();if(window.__x)window.__x(l);
+    try{localStorage.setItem("lang",l)}catch(e){}
+  }
+  var langs=document.getElementById("langs"),langbtn=document.getElementById("langbtn");
+  langbtn.addEventListener("click",function(){langs.classList.toggle("open");langbtn.classList.toggle("on",langs.classList.contains("open"))});
+  [].forEach.call(langs.querySelectorAll("button"),function(b){b.addEventListener("click",function(){apply(b.getAttribute("data-l"));langs.classList.remove("open");langbtn.classList.remove("on")})});
+
+  var dock=[].slice.call(document.querySelectorAll("[data-go]"));
+  dock.forEach(function(b){b.addEventListener("click",function(){
+    var id=b.getAttribute("data-go");
+    if(id==="hero")scrollTo({top:0});else document.getElementById(id).scrollIntoView();
+    langs.classList.remove("open");
+  })});
+  if("IntersectionObserver" in window){
+    var map={hero:"hero",about:"about",city:"about",exp:"exp",news:"news"};
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting&&!langs.classList.contains("open"))dock.forEach(function(b){b.classList.toggle("on",b.getAttribute("data-go")===map[e.target.id])});
+    })},{rootMargin:"-40% 0px -55% 0px"});
+    ["hero","about","city","exp","news"].forEach(function(id){io.observe(document.getElementById(id))});
+  }
+  addEventListener("resize",layout);
+  apply(lang);
+})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement,lo=document.getElementById("loader"),t0=Date.now(),hid=false;
+  function hide(){if(hid)return;hid=true;setTimeout(function(){lo.classList.add("done");setTimeout(function(){lo.remove()},700)},Math.max(0,1500-(Date.now()-t0)))}
+  if(document.readyState==="complete")hide();else addEventListener("load",hide);
+  setTimeout(hide,4000);
+
+  var X={
+   ckb:{dl:["د","س","چ","پ","ه","ش","ی"],city:"سلێمانی",hi:"بەرز",lo:"نزم",live:"کەشوهەوای زیندوو",upd:"نوێکراوەتەوە:",c:{ms:"زۆربەی ڕۆژهەتاو",rain:"باران",snow:"بەفر",clear:"ئاسمان ساف",pc:"هەندێک هەور"},hint:"کلیک بکە بۆ دەستپێکردن",sub:"ڕاستەوخۆ دروست دەکرێت",songs:["ئاوازی ئارام","شەوێکی ئارام","بەرەبەیان"]},
+   ar:{dl:["ن","ث","ر","خ","ج","س","ح"],city:"السليمانية",hi:"أعلى",lo:"أدنى",live:"الطقس المباشر",upd:"آخر تحديث:",c:{ms:"مشمس غالبًا",rain:"مطر",snow:"ثلج",clear:"سماء صافية",pc:"غائم جزئيًا"},hint:"المس للبدء",sub:"يُولَّد مباشرة",songs:["لحن هادئ","ليلة هادئة","الفجر"]},
+   en:{dl:["M","T","W","T","F","S","S"],city:"Sulaymaniyah",hi:"High",lo:"Low",live:"Live weather",upd:"Updated:",c:{ms:"Mostly sunny",rain:"Rain",snow:"Snow",clear:"Clear",pc:"Partly cloudy"},hint:"Tap to start",sub:"Generated live",songs:["Calm ambient","Quiet night","Dawn"]}
+  };
+  var W=[{d:7,h:10.8,l:3.2,p:40,c:"rain"},{d:8,h:7.2,l:-1.8,p:55,c:"snow"},{d:9,h:3.7,l:-3.9,p:5,c:"clear"},{d:10,h:3.5,l:-3.5,p:10,c:"pc"},{d:11,h:7.7,l:-0.2,p:5,c:"clear"},{d:12,h:11.4,l:0.2,p:10,c:"clear"},{d:13,h:10.3,l:1.3,p:5,c:"pc"}];
+  var lang=root.lang,unit="C",ws=0,$=function(i){return document.getElementById(i)};
+  function tt(c){return Math.round(unit==="C"?c:c*9/5+32)+"°"}
+  function wx(){
+    var D=X[lang]||X.ckb,w=W[ws];
+    $("wxcity").textContent=D.city;
+    $("wxt").textContent=tt(ws===0?4.3:w.h);
+    $("wxd").innerHTML=W.map(function(x,i){return "<button type='button' data-w='"+i+"'"+(i===ws?" class='on'":"")+"><small>"+D.dl[i]+"</small><em>"+x.d+"</em><u"+(x.p>=40?" class='y'":"")+"></u></button>"}).join("");
+    $("wxinfo").textContent=(ws===0?D.c.ms:D.c[w.c])+" · "+D.hi+" "+tt(w.h)+" · "+D.lo+" "+tt(w.l);
+    $("wxlive").textContent=D.live;
+    $("wxupd").textContent=D.upd+" 2026-12-07";
+  }
+  $("wxd").addEventListener("click",function(e){var b=e.target.closest("[data-w]");if(b){ws=+b.getAttribute("data-w");wx()}});
+  [].forEach.call(document.querySelectorAll(".wxtog button"),function(b){b.addEventListener("click",function(){
+    unit=b.getAttribute("data-u");[].forEach.call(document.querySelectorAll(".wxtog button"),function(x){x.classList.toggle("on",x===b)});wx();
+  })});
+
+  var TR=[
+   {dt:.5,type:"triangle",v:.16,ar:[0,1,2,3,2,1,2,1],ch:[[220,261.63,329.63,440],[174.61,220,261.63,349.23],[261.63,329.63,392,523.25],[196,246.94,293.66,392]]},
+   {dt:.6,type:"sine",v:.2,ar:[0,2,1,3,1,2,1,2],ch:[[146.83,220,293.66,349.23],[233.08,293.66,349.23,466.16],[174.61,220,261.63,349.23],[196,261.63,329.63,392]]},
+   {dt:.4,type:"triangle",v:.14,ar:[0,1,2,3,2,3,1,2],ch:[[261.63,329.63,392,523.25],[196,246.94,293.66,392],[220,261.63,329.63,440],[174.61,220,261.63,349.23]]}
+  ],N=64,EV=["pointerup","touchend","click","keydown"];
+  var ac,bus,master,timer,playing=false,started=false,pos=0,step=0,nextT=0,cur=0;
+  var PLAY="<svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg>",PAUSE="<svg viewBox='0 0 24 24'><path d='M7 5h4v14H7zM13 5h4v14h-4z'/></svg>";
+  function fmt(t){return Math.floor(t/60)+":"+("0"+Math.floor(t%60)).slice(-2)}
+  function tone(f,t,d,v,ty){var o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(bus);o.start(t);o.stop(t+d+.05)}
+  function pad(fs,t,dt){var L=8*dt;fs.slice(0,3).forEach(function(f){var o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.05,t+L*.3);g.gain.linearRampToValueAtTime(.05,t+L*.7);g.gain.exponentialRampToValueAtTime(.0001,t+L*1.05);o.connect(g);g.connect(bus);o.start(t);o.stop(t+L*1.1)})}
+  function labels(){var D=X[lang]||X.ckb;$("pt2").textContent=D.songs[cur];$("t2").textContent=fmt(N*TR[cur].dt);prog()}
+  function prog(){$("pbar").style.width=Math.min(100,pos/(N*TR[cur].dt)*100)+"%";$("t1").textContent=fmt(pos)}
+  function ui(){
+    var D=X[lang]||X.ckb;
+    $("ppp").innerHTML=playing?PAUSE:PLAY;$("ppp").setAttribute("aria-label",playing?"Pause":"Play");
+    $("cover").classList.toggle("on",playing);$("mbtn").classList.toggle("off",!playing);
+    $("ps").textContent=(started?D.sub:D.hint)+" \u00b7 "+(cur+1)+"/"+TR.length;
+  }
+  function sched(){
+    var T=TR[cur];
+    while(nextT<ac.currentTime+.6){
+      var c=T.ch[Math.floor(step/8)%4],k=step%8;
+      if(k===0)pad(c,nextT,T.dt);
+      tone(c[T.ar[k]],nextT,T.dt*2.2,T.v,T.type);
+      nextT+=T.dt;step++;
+      if(step>=N){cur=(cur+1)%TR.length;step=0;pos=0;T=TR[cur];labels();ui()}
+    }
+  }
+  function arm(){EV.forEach(function(n){document.addEventListener(n,first,true)})}
+  function first(e){
+    if(started)return;
+    if(e.target.closest&&e.target.closest("#player,#mbtn"))return;
+    EV.forEach(function(n){document.removeEventListener(n,first,true)});
+    start();
+  }
+  function start(){
+    started=true;
+    try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+    if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();master=ac.createGain();master.gain.value=0;bus=ac.createGain();var dl=ac.createDelay(1),fb=ac.createGain();dl.delayTime.value=.375;fb.gain.value=.35;bus.connect(master);bus.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(master);master.connect(ac.destination)}
+    var r=ac.resume();
+    if(r&&r.then)r.then(function(){if(ac.state!=="running"&&playing){playing=false;started=false;clearInterval(timer);ui();arm()}}).catch(function(){});
+    master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(.5,ac.currentTime,.4);
+    step=Math.round(pos/TR[cur].dt);nextT=ac.currentTime+.1;clearInterval(timer);timer=setInterval(sched,120);sched();
+    playing=true;ui();
+  }
+  function stop(){playing=false;clearInterval(timer);if(ac){master.gain.setTargetAtTime(0,ac.currentTime,.15);setTimeout(function(){if(!playing)ac.suspend()},700)}ui()}
+  function toggle(){if(playing)stop();else start()}
+  function go(i){cur=(i+TR.length)%TR.length;pos=0;step=0;if(playing)nextT=ac.currentTime+.1;labels();ui()}
+  $("ppp").addEventListener("click",toggle);
+  $("mbtn").addEventListener("click",toggle);
+  $("pnx").addEventListener("click",function(){go(cur+1)});
+  $("prst").addEventListener("click",function(){go(pos>3?cur:cur-1)});
+  setInterval(function(){if(!playing)return;pos+=.25;prog()},250);
+  arm();
+
+  window.__x=function(l){
+    lang=l;
+    $("pa").textContent=document.title;
+    wx();labels();ui();
+  };
+  window.__x(root.lang);
+})();
+</script>
+</body>
+</html>
